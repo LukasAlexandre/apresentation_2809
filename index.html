@@ -4,8 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Credenciamento de ICTs — Apresentação</title>
-  <meta name="description" content="Apresentação executiva do projeto Credenciamento de ICTs — 11 slides, navegação por scroll/teclado." />
+  <meta name="description" content="Apresentação executiva do projeto Credenciamento de ICTs — 12 slides, navegação por scroll/teclado." />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
 </head>
 <body>
   <!-- Marca oficial: logo Web 3.0 (assets/brand/web3logo.png, extraído de web3.irede.org.br). -->
@@ -27,19 +28,20 @@
     </defs>
   </svg>
 
-  <!-- Navegação discreta: dots 01–11. Ver main.js para scroll-spy e teclado. -->
+  <!-- Navegação discreta: dots 01–12. Ver main.js para scroll-spy e teclado. -->
   <nav class="dotnav" id="dotnav" aria-label="Navegação da apresentação">
     <button class="dotnav__item" data-target="1" aria-label="Slide 1 — Abertura"><span>01</span></button>
-    <button class="dotnav__item" data-target="2" aria-label="Slide 2 — O problema"><span>02</span></button>
-    <button class="dotnav__item" data-target="3" aria-label="Slide 3 — A solução"><span>03</span></button>
-    <button class="dotnav__item" data-target="4" aria-label="Slide 4 — Como funciona"><span>04</span></button>
-    <button class="dotnav__item" data-target="5" aria-label="Slide 5 — Por que blockchain"><span>05</span></button>
-    <button class="dotnav__item" data-target="6" aria-label="Slide 6 — Como estamos construindo"><span>06</span></button>
-    <button class="dotnav__item" data-target="7" aria-label="Slide 7 — Quem está construindo"><span>07</span></button>
-    <button class="dotnav__item" data-target="8" aria-label="Slide 8 — O que já construímos e onde estamos"><span>08</span></button>
-    <button class="dotnav__item" data-target="9" aria-label="Slide 9 — O sistema na prática"><span>09</span></button>
-    <button class="dotnav__item" data-target="10" aria-label="Slide 10 — Próximos passos"><span>10</span></button>
-    <button class="dotnav__item" data-target="11" aria-label="Slide 11 — Resultado esperado"><span>11</span></button>
+    <button class="dotnav__item" data-target="2" aria-label="Slide 2 — Problema e solução"><span>02</span></button>
+    <button class="dotnav__item" data-target="3" aria-label="Slide 3 — Jornada"><span>03</span></button>
+    <button class="dotnav__item" data-target="4" aria-label="Slide 4 — Arquitetura"><span>04</span></button>
+    <button class="dotnav__item" data-target="5" aria-label="Slide 5 — Painel do projeto"><span>05</span></button>
+    <button class="dotnav__item" data-target="6" aria-label="Slide 6 — Lukas"><span>06</span></button>
+    <button class="dotnav__item" data-target="7" aria-label="Slide 7 — Gabriel"><span>07</span></button>
+    <button class="dotnav__item" data-target="8" aria-label="Slide 8 — Alison"><span>08</span></button>
+    <button class="dotnav__item" data-target="9" aria-label="Slide 9 — Kaique"><span>09</span></button>
+    <button class="dotnav__item" data-target="10" aria-label="Slide 10 — O que funciona hoje"><span>10</span></button>
+    <button class="dotnav__item" data-target="11" aria-label="Slide 11 — Qualidade e segurança"><span>11</span></button>
+    <button class="dotnav__item" data-target="12" aria-label="Slide 12 — Próximos passos"><span>12</span></button>
   </nav>
 
   <div class="deck" id="deck">
@@ -51,9 +53,9 @@
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="hero__content">
-        <p class="hero__eyebrow">Residência Web 3.0 · TIC 29</p>
-        <h1 class="hero__headline">Credenciamento<br />de ICTs</h1>
-        <p class="hero__subheadline">Um jeito confiável e transparente de registrar e consultar se uma instituição está credenciada.</p>
+        <p class="hero__eyebrow">Residência Web3 iRede · TIC 29</p>
+        <h1 class="hero__headline">Credenciamento<br />de ICTs <span class="hero__tag">MVP5</span></h1>
+        <p class="hero__subheadline">Apresentação de evolução e acompanhamento<br />Squad 5 · 14 de dezembro de 2026</p>
         <span class="hero__rule" aria-hidden="true"></span>
         <p class="hero__note">ICT = Instituição Científica, Tecnológica e de Inovação</p>
         <p class="hero__indicator" aria-hidden="true">
@@ -63,289 +65,221 @@
       </div>
     </section>
 
-    <!-- ============ 02 — O PROBLEMA ============ -->
-    <section class="block" id="block-02" data-block="2">
+    <section class="block block--question" id="block-02" data-block="2">
       <div class="block__inner container">
         <span class="block__ghost" aria-hidden="true">02</span>
-        <p class="block__index">02 / 11</p>
-        <p class="eyebrow">O problema</p>
-        <h2 class="block__title block__title--question">
-          Esta instituição está credenciada <span class="accent">agora?</span>
-        </h2>
-        <p class="block__lead">
-          Responder isso hoje exige conferir registros espalhados, um a um. O credenciamento passa
-          por várias etapas, tem prazo e precisa ser renovado.
-        </p>
-        <ol class="flow flow--faint" aria-label="Etapas do credenciamento">
-          <li class="flow__step"><span class="flow__dot"></span><span class="flow__label">Cadastro</span></li>
-          <li class="flow__step"><span class="flow__dot"></span><span class="flow__label">Solicitação</span></li>
-          <li class="flow__step"><span class="flow__dot"></span><span class="flow__label">Análise</span></li>
-          <li class="flow__step"><span class="flow__dot"></span><span class="flow__label">Credenciamento</span></li>
-          <li class="flow__step"><span class="flow__dot"></span><span class="flow__label">Auditoria</span></li>
-          <li class="flow__step"><span class="flow__dot"></span><span class="flow__label">Renovação</span></li>
-        </ol>
+        <p class="block__index">02 / 12</p>
+        <p class="eyebrow">Problema e solução</p>
+        <h2 class="block__title">Esta instituição está credenciada <span class="accent">agora?</span></h2>
+        <p class="block__lead">No processo tradicional, a resposta depende de reunir registros espalhados. O credenciamento tem etapas, prazo, auditoria e renovação.</p>
+        <div class="grid grid--4">
+          <article class="box"><h3>Rastreabilidade</h3><p>Saber o que aconteceu, quando e quem registrou.</p></article>
+          <article class="box"><h3>Integridade</h3><p>Impressão digital (hash) de cada documento: qualquer alteração aparece.</p></article>
+          <article class="box"><h3>Transparência</h3><p>Situação verificável sem expor documentos ou dados pessoais.</p></article>
+          <article class="box box--accent"><h3>Solução Web2 + Web3</h3><p>Sistema web para operar; blockchain para o histórico que não se reescreve.</p></article>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 03 — A SOLUÇÃO ============ -->
-    <section class="block" id="block-03" data-block="3">
+    <section class="block " id="block-03" data-block="3">
       <div class="block__inner container">
         <span class="block__ghost" aria-hidden="true">03</span>
-        <p class="block__index">03 / 11</p>
-        <p class="eyebrow">A solução</p>
-        <h2 class="block__title">Um registro confiável do credenciamento, aberto para consulta.</h2>
-        <div class="idea-grid">
-          <div class="idea-card">
-            <svg class="ico" aria-hidden="true"><use href="#i-layers" /></svg>
-            <p class="idea-card__title">Informações organizadas</p>
-            <p class="idea-card__text">Cada etapa importante fica registrada, com data e responsável.</p>
-          </div>
-          <div class="idea-card">
-            <svg class="ico" aria-hidden="true"><use href="#i-clock" /></svg>
-            <p class="idea-card__title">Histórico verificável</p>
-            <p class="idea-card__text">Do pedido à renovação, é possível conferir o que aconteceu.</p>
-          </div>
-          <div class="idea-card idea-card--accent">
-            <svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg>
-            <p class="idea-card__title">Consulta pública</p>
-            <p class="idea-card__text">Qualquer pessoa vê a situação atual, sem cadastro e sem login.</p>
-          </div>
-        </div>
+        <p class="block__index">03 / 12</p>
+        <p class="eyebrow">Jornada do credenciamento</p>
+        <h2 class="block__title">O contrato cobre o ciclo. O produto ainda não.</h2>
+        <table class="matrix"><thead><tr><th>Etapa</th><th>Smart contract</th><th>Backend / API</th><th>Telas</th></tr></thead><tbody><tr><th scope="row">Registro da ICT</th><td><span class="pill pill--ok">Validado</span></td><td><span class="pill pill--ok">Validado</span></td><td><span class="pill pill--no">Pendente</span></td></tr><tr><th scope="row">Solicitação com documento</th><td><span class="pill pill--ok">Validado</span></td><td><span class="pill pill--part">Só upload</span></td><td><span class="pill pill--no">Pendente</span></td></tr><tr><th scope="row">Decisão</th><td><span class="pill pill--ok">Validado</span></td><td><span class="pill pill--no">Pendente</span></td><td><span class="pill pill--no">Pendente</span></td></tr><tr><th scope="row">Ativação e vigência</th><td><span class="pill pill--ok">Validado</span></td><td><span class="pill pill--part">Em ajuste</span></td><td><span class="pill pill--no">Pendente</span></td></tr><tr><th scope="row">Auditoria</th><td><span class="pill pill--ok">Validado</span></td><td><span class="pill pill--no">Pendente</span></td><td><span class="pill pill--no">Pendente</span></td></tr><tr><th scope="row">Renovação</th><td><span class="pill pill--ok">Validado</span></td><td><span class="pill pill--no">Pendente</span></td><td><span class="pill pill--no">Pendente</span></td></tr><tr><th scope="row">Consulta pública</th><td><span class="pill pill--ok">Validado</span></td><td><span class="pill pill--no">Pendente</span></td><td><span class="pill pill--no">Pendente</span></td></tr></tbody></table>
+        <p class="block__note">Validado = testado e reproduzido em blockchain local. “Em ajuste”: regra de vigência na PR #68, sem rota ainda. Login já tem tela e API.</p>
       </div>
     </section>
 
-    <!-- ============ 04 — COMO FUNCIONA ============ -->
-    <section class="block" id="block-04" data-block="4">
+    <section class="block " id="block-04" data-block="4">
       <div class="block__inner container">
         <span class="block__ghost" aria-hidden="true">04</span>
-        <p class="block__index">04 / 11</p>
-        <p class="eyebrow">Como funciona</p>
-        <h2 class="block__title">Do cadastro à consulta, em seis passos.</h2>
-        <ol class="journey">
-          <li class="journey__step">
-            <span class="journey__icon"><svg class="ico" aria-hidden="true"><use href="#i-building" /></svg></span>
-            <p class="journey__text">Cadastro da instituição</p>
-            <span class="tag tag--merged">Aprovado</span>
-          </li>
-          <li class="journey__step">
-            <span class="journey__icon"><svg class="ico" aria-hidden="true"><use href="#i-doc" /></svg></span>
-            <p class="journey__text">Pedido de credenciamento</p>
-            <span class="tag tag--open">Em validação</span>
-          </li>
-          <li class="journey__step">
-            <span class="journey__icon"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg></span>
-            <p class="journey__text">Análise e decisão</p>
-            <span class="tag tag--open">Em validação</span>
-          </li>
-          <li class="journey__step">
-            <span class="journey__icon"><svg class="ico" aria-hidden="true"><use href="#i-badge" /></svg></span>
-            <p class="journey__text">Credenciamento com prazo de validade</p>
-            <span class="tag tag--open">Em validação</span>
-          </li>
-          <li class="journey__step">
-            <span class="journey__icon"><svg class="ico" aria-hidden="true"><use href="#i-refresh" /></svg></span>
-            <p class="journey__text">Auditoria e renovação</p>
-            <span class="tag tag--open">Em validação</span>
-          </li>
-          <li class="journey__step journey__step--accent">
-            <span class="journey__icon"><svg class="ico" aria-hidden="true"><use href="#i-search" /></svg></span>
-            <p class="journey__text">Consulta pública da situação</p>
-            <span class="tag tag--open">Em validação</span>
-          </li>
-        </ol>
-        <p class="block__note">Aprovado: já aceito no projeto. Em validação: desenvolvido, aguardando revisão. As telas de uso ainda serão construídas.</p>
+        <p class="block__index">04 / 12</p>
+        <p class="eyebrow">Arquitetura tecnológica</p>
+        <h2 class="block__title">A web fala com a API; a API fala com a blockchain.</h2>
+        <div class="arch">
+          <div class="arch__node"><small>Frontend</small><b>Next.js 16</b><span>Página pública, login, área interna</span></div>
+          <i class="arch__arrow">→</i>
+          <div class="arch__node arch__node--core"><small>Backend / API</small><b>NestJS 11</b><span>Perfis, cadastro, documentos, indexador</span></div>
+          <i class="arch__arrow">→<em>viem</em></i>
+          <div class="arch__node"><small>Blockchain</small><b>Solidity 0.8.24</b><span>OpenZeppelin · Foundry · Anvil local</span></div>
+        </div>
+        <div class="grid grid--2">
+          <article class="box"><h3>Fora da rede (off-chain)</h3><p><b>PostgreSQL + Prisma:</b> usuários, instituições, metadados.<br><b>MinIO:</b> documentos completos em área privada.</p></article>
+          <article class="box box--accent"><h3>Registrado na rede (on-chain)</h3><p>Referência pseudônima da ICT, área, estado, vigência, hashes e eventos.<br>Nenhum nome, documento ou dado pessoal.</p></article>
+        </div>
+        <p class="block__note">Sepolia (rede pública de teste): deploy ainda pendente.</p>
       </div>
     </section>
 
-    <!-- ============ 05 — POR QUE BLOCKCHAIN ============ -->
-    <section class="block" id="block-05" data-block="5">
+    <section class="block block--dense" id="block-05" data-block="5">
       <div class="block__inner container">
         <span class="block__ghost" aria-hidden="true">05</span>
-        <p class="block__index">05 / 11</p>
-        <p class="eyebrow">Por que blockchain?</p>
-        <h2 class="block__title">Um livro de registros em que toda alteração deixa evidência.</h2>
-        <ol class="ledger" aria-label="Linha do tempo de registros">
-          <li class="ledger__item"><span class="ledger__dot"></span><p class="ledger__title">Pedido registrado</p><p class="ledger__meta">quando · quem</p></li>
-          <li class="ledger__item"><span class="ledger__dot"></span><p class="ledger__title">Decisão registrada</p><p class="ledger__meta">quando · quem</p></li>
-          <li class="ledger__item"><span class="ledger__dot"></span><p class="ledger__title">Prazo definido</p><p class="ledger__meta">quando · quem</p></li>
-          <li class="ledger__item"><span class="ledger__dot"></span><p class="ledger__title">Auditoria registrada</p><p class="ledger__meta">quando · quem</p></li>
-        </ol>
-        <ul class="values" aria-label="O que a tecnologia traz">
-          <li>Registros verificáveis</li>
-          <li>Rastreabilidade</li>
-          <li>Transparência</li>
-          <li>Mais confiança no histórico</li>
-        </ul>
-        <p class="block__note">Pelo desenho do projeto, documentos completos e dados pessoais ficam fora do registro público. Etapa atual: prova de conceito, com dados de teste.</p>
+        <p class="block__index">05 / 12</p>
+        <p class="eyebrow">Painel do projeto</p>
+        <h2 class="block__title">Onde estamos em 14 de dezembro.</h2>
+        <div class="grid grid--4 kpis">
+          <article class="kpi"><b>66,7%</b><span>de progresso</span></article>
+          <article class="kpi"><b>26<small>/39</small></b><span>tarefas concluídas</span></article>
+          <article class="kpi"><b>27</b><span>PRs integradas (de 29)</span></article>
+          <article class="kpi"><b>442</b><span>testes aprovados</span></article>
+        </div>
+        <div class="grid grid--3">
+          <article class="box"><h3>Distribuição das tarefas</h3><ul class="bars"><li><span>Concluídas</span><i><u style="width:66.7%"></u></i><b>26/39</b></li><li><span>Backlog</span><i><u style="width:28.2%"></u></i><b>11/39</b></li><li><span>Reabertas</span><i><u style="width:5.1%"></u></i><b>2/39</b></li></ul><p class="fine">PRs: 27 integradas, 1 aberta, 1 fechada sem merge.</p></article>
+          <article class="box"><h3>Por residente</h3><ul class="bars"><li><span>Lukas</span><i><u style="width:80.0%"></u></i><b>12/15</b></li><li><span>Gabriel</span><i><u style="width:71.4%"></u></i><b>5/7</b></li><li><span>Alison</span><i><u style="width:66.7%"></u></i><b>6/9</b></li><li><span>Kaique</span><i><u style="width:50.0%"></u></i><b>4/8</b></li></ul><p class="fine">Uma tarefa é compartilhada e uma não tem dono: não somar. Não é ranking.</p></article>
+          <article class="box"><h3>Por área técnica</h3><ul class="bars"><li><span>Docs e segurança</span><i><u style="width:75.0%"></u></i><b>3/4</b></li><li><span>Contratos</span><i><u style="width:66.7%"></u></i><b>8/12</b></li><li><span>Backend e dados</span><i><u style="width:73.3%"></u></i><b>11/15</b></li><li><span>Frontend</span><i><u style="width:50.0%"></u></i><b>3/6</b></li><li><span>Infra e CI</span><i><u style="width:50.0%"></u></i><b>1/2</b></li></ul></article>
+        </div>
+        <p class="block__note">Fonte: GitHub Projects #8 e auditoria de 14/12/2026 (main a51f1de). Concluída = coluna Done. Classificação por área feita na auditoria.</p>
       </div>
     </section>
 
-    <!-- ============ 06 — COMO ESTAMOS CONSTRUINDO ============ -->
-    <section class="block" id="block-06" data-block="6">
+    <section class="block block--dense" id="block-06" data-block="6">
       <div class="block__inner container">
         <span class="block__ghost" aria-hidden="true">06</span>
-        <p class="block__index">06 / 11</p>
-        <p class="eyebrow">Como estamos construindo</p>
-        <h2 class="block__title">Passo a passo, com cuidado em cada entrega.</h2>
-        <ol class="plan-flow">
-          <li class="plan-step"><span class="plan-step__dot"></span><p class="plan-step__label">Planejamos o funcionamento</p></li>
-          <li class="plan-step"><span class="plan-step__dot"></span><p class="plan-step__label">Definimos como proteger as informações</p></li>
-          <li class="plan-step plan-step--accent"><span class="plan-step__dot"></span><p class="plan-step__label">Desenvolvemos as funcionalidades</p></li>
-          <li class="plan-step plan-step--accent"><span class="plan-step__dot"></span><p class="plan-step__label">Testamos e validamos cada entrega</p></li>
-          <li class="plan-step plan-step--accent"><span class="plan-step__dot"></span><p class="plan-step__label">Evoluímos o sistema por etapas</p></li>
-        </ol>
+        <p class="block__index">06 / 12</p>
+        <p class="eyebrow">Arquitetura, contrato e backend</p>
+        <h2 class="block__title">Lukas Alexandre Rosa</h2>
+        <div class="member">
+          <aside class="member__score">
+            <div class="ring" style="--p:80.0"><b>80%</b></div>
+            <p><b>12 de 15</b> tarefas concluídas</p>
+            <button type="button" class="member__more" data-member="Lukas" aria-haspopup="dialog">Ver as 15 tarefas</button>
+          </aside>
+          <article class="box"><h3>Entregas realizadas</h3><ul class="dots"><li>Arquitetura tecnológica e análise de riscos</li><li>Ativação, auditoria, renovação e consulta no contrato</li><li>Login (autenticação) e modelagem de dados</li><li>Contas que assinam as transações</li><li>Upload de documentos com hash (testado, sem demo ao vivo)</li><li>Registro da ICT na blockchain pela API</li></ul></article>
+          <article class="box box--accent"><h3>Demandas atuais</h3><ul class="tasks"><li><b>T-030</b> Regra de situação da vigência e alerta de vencimento <span class="pill pill--part">Reaberta</span><small>PR #68 aberta, com 2 ajustes pedidos</small></li><li><b>T-025</b> Projeção do evento ICTRegistered <span class="pill pill--no">Backlog</span></li><li><b>T-031</b> Deploy do contrato na Sepolia com código verificado <span class="pill pill--no">Backlog</span></li></ul></article>
+          <div class="member__foot">
+            <p><strong>Próximas ações</strong>Ajustar a PR #68; projetar o evento de registro; publicar o contrato na Sepolia.</p>
+            <p><strong>Dependências</strong>T-025 já liberada (T-024 integrada). T-031 depende da T-018, concluída. T-038 aguarda a T-030.</p>
+            <p><strong>Evidências</strong>PRs #5, #6, #23–#25, #43, #44, #52–#54, #67</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 07 — QUEM ESTÁ CONSTRUINDO ============ -->
-    <section class="block" id="block-07" data-block="7">
+    <section class="block block--dense" id="block-07" data-block="7">
       <div class="block__inner container">
         <span class="block__ghost" aria-hidden="true">07</span>
-        <p class="block__index">07 / 11</p>
-        <p class="eyebrow">Quem está construindo</p>
-        <h2 class="block__title">Cada pessoa cuida de uma parte da solução.</h2>
-        <div class="people-grid">
-          <div class="person-card" data-member="lukas" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Lukas: ver contribuições">
-            <p class="person-card__name">Lukas</p>
-            <p class="person-card__role">Regras, riscos e etapas centrais do credenciamento</p>
-            <ul class="person-card__areas">
-              <li>Regras do sistema e mapa de riscos</li>
-              <li>Ativação, auditoria e renovação</li>
-              <li>Consulta pública da situação</li>
-            </ul>
-          </div>
-          <div class="person-card" data-member="gabriel" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Gabriel: ver contribuições">
-            <p class="person-card__name">Gabriel</p>
-            <p class="person-card__role">Entrada da instituição e início do credenciamento</p>
-            <ul class="person-card__areas">
-              <li>Registro oficial da instituição</li>
-              <li>Pedido de credenciamento e decisão</li>
-            </ul>
-          </div>
-          <div class="person-card" data-member="alison" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Alison: ver contribuições">
-            <p class="person-card__name">Alison</p>
-            <p class="person-card__role">Permissões e usuários</p>
-            <ul class="person-card__areas">
-              <li>Quem pode fazer cada ação</li>
-              <li>Mapa de riscos</li>
-              <li>Base de usuários</li>
-            </ul>
-          </div>
-          <div class="person-card" data-member="kaique" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Kaique: ver contribuições">
-            <p class="person-card__name">Kaique</p>
-            <p class="person-card__role">Experiência web, pública e interna</p>
-            <ul class="person-card__areas">
-              <li>Página pública do projeto</li>
-              <li>Estrutura da área interna</li>
-            </ul>
-          </div>
-          <div class="person-card person-card--mentor" data-member="heitor" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Heitor: ver contribuições">
-            <p class="person-card__name">Heitor</p>
-            <p class="person-card__role">Mentoria</p>
-            <ul class="person-card__areas">
-              <li>Revisão e aprovação das entregas</li>
-            </ul>
+        <p class="block__index">07 / 12</p>
+        <p class="eyebrow">Contrato, scripts e indexação</p>
+        <h2 class="block__title">Gabriel</h2>
+        <div class="member">
+          <aside class="member__score">
+            <div class="ring" style="--p:71.4"><b>71,4%</b></div>
+            <p><b>5 de 7</b> tarefas concluídas</p>
+            <button type="button" class="member__more" data-member="Gabriel" aria-haspopup="dialog">Ver as 7 tarefas</button>
+          </aside>
+          <article class="box"><h3>Entregas realizadas</h3><ul class="dots"><li>Registro da instituição no contrato</li><li>Solicitação e decisão no contrato</li><li>Script de deploy e de papéis</li><li>Leitor de eventos com checkpoint</li><li>Script do ciclo completo (integrado na main)</li></ul></article>
+          <article class="box box--accent"><h3>Demandas atuais</h3><ul class="tasks"><li><b>T-032</b> Script do ciclo completo de uma ICT no Anvil <span class="pill pill--part">Reaberta</span><small>Código na main (PR #70); issue reaberta no Board</small></li><li><b>T-037</b> Script do dataset de demonstração com 5 ICTs no Anvil <span class="pill pill--no">Backlog</span></li></ul></article>
+          <div class="member__foot">
+            <p><strong>Próximas ações</strong>Regularizar a T-032 no Board; criar o dataset de 5 ICTs.</p>
+            <p><strong>Dependências</strong>T-037 depende de T-032 e da T-034 (Alison).</p>
+            <p><strong>Evidências</strong>PRs #21, #22, #49, #50, #69, #70</p>
           </div>
         </div>
-        <p class="people-hint">Clique em um card para ver as contribuições.</p>
       </div>
     </section>
 
-    <!-- ============ 08 — O QUE JÁ CONSTRUÍMOS E ONDE ESTAMOS ============ -->
-    <section class="block" id="block-08" data-block="8">
+    <section class="block block--dense" id="block-08" data-block="8">
       <div class="block__inner container">
         <span class="block__ghost" aria-hidden="true">08</span>
-        <p class="block__index">08 / 11</p>
-        <p class="eyebrow">O que já construímos e onde estamos</p>
-        <h2 class="block__title">Onde estamos hoje.</h2>
-        <div class="stage-flow">
-          <section class="stage stage--done" aria-labelledby="st-done">
-            <p class="stage__kicker">Já temos</p>
-            <h3 class="stage__title" id="st-done">Aprovado no projeto</h3>
-            <ul class="stage__list">
-              <li>Página pública do projeto</li>
-              <li>Estrutura da área interna</li>
-              <li>Núcleo do registro da instituição</li>
-              <li>Regras, riscos e permissões definidos</li>
-            </ul>
-          </section>
-          <section class="stage stage--review" aria-labelledby="st-review">
-            <p class="stage__kicker">Estamos validando</p>
-            <h3 class="stage__title" id="st-review">Aguardando revisão</h3>
-            <ul class="stage__list">
-              <li>Pedido de credenciamento e decisão</li>
-              <li>Ativação do credenciamento</li>
-              <li>Auditoria e renovação</li>
-              <li>Consulta pública da situação</li>
-              <li>Base de usuários (com ajuste pendente)</li>
-            </ul>
-          </section>
-          <section class="stage stage--next" aria-labelledby="st-next">
-            <p class="stage__kicker">Vem a seguir</p>
-            <h3 class="stage__title" id="st-next">Ainda a construir</h3>
-            <ul class="stage__list">
-              <li>Login no sistema</li>
-              <li>Cadastro e envio de documentos pela tela</li>
-              <li>Conexão entre site, sistema e registros</li>
-            </ul>
-          </section>
+        <p class="block__index">08 / 12</p>
+        <p class="eyebrow">Permissões, usuários e integração</p>
+        <h2 class="block__title">Alison</h2>
+        <div class="member">
+          <aside class="member__score">
+            <div class="ring" style="--p:66.7"><b>66,7%</b></div>
+            <p><b>6 de 9</b> tarefas concluídas</p>
+            <button type="button" class="member__more" data-member="Alison" aria-haspopup="dialog">Ver as 9 tarefas</button>
+          </aside>
+          <article class="box"><h3>Entregas realizadas</h3><ul class="dots"><li>Papéis, permissões e custódia de chaves</li><li>Base de usuários (ajustes finais em conjunto, PR #41)</li><li>Pacote compartilhado (contrato para a API)</li><li>Leitura da blockchain pela API</li><li>Cadastro de ICT pela API</li></ul></article>
+          <article class="box box--accent"><h3>Demandas atuais</h3><ul class="tasks"><li><b>T-034</b> Documento do dataset de demonstração <span class="pill pill--no">Backlog</span></li><li><b>T-035</b> Rota pública de status atual da ICT <span class="pill pill--no">Backlog</span></li><li><b>T-038</b> Rota de alertas de vencimento <span class="pill pill--no">Backlog</span></li></ul></article>
+          <div class="member__foot">
+            <p><strong>Próximas ações</strong>Documentar o dataset; criar a rota pública de status e a de alertas.</p>
+            <p><strong>Dependências</strong>T-038 depende da T-030 (em ajuste). T-035 libera a tela da T-036.</p>
+            <p><strong>Evidências</strong>PRs #20, #47, #51, #55</p>
+          </div>
         </div>
-        <p class="progress-msg">Estamos saindo da construção das peças para começar a conectá-las.</p>
-        <p class="block__note">Projeto em fase de prova de conceito, ainda sem uso real.</p>
       </div>
     </section>
 
-    <!-- ============ 09 — O SISTEMA NA PRÁTICA ============ -->
-    <!-- Captura real da página pública do sistema (apps/web, T-004 · PR #7), feita localmente em 28/10. -->
-    <section class="block" id="block-09" data-block="9">
+    <section class="block block--dense" id="block-09" data-block="9">
       <div class="block__inner container">
         <span class="block__ghost" aria-hidden="true">09</span>
-        <p class="block__index">09 / 11</p>
-        <p class="eyebrow">O sistema na prática</p>
-        <h2 class="block__title">Da arquitetura à interface.</h2>
-        <p class="block__lead">Uma visão da interface desenvolvida para o sistema de credenciamento.</p>
-        <figure class="screen-shot">
-          <div class="screen-shot__frame">
-            <div class="screen-shot__bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <img src="assets/sistema/interface-publica-kaique.png" width="1440" height="810" decoding="async"
-              alt="Página pública do sistema: 'A habilitação de uma ICT, verificável em qualquer data.', com faixa 'Prova de conceito · Rede de teste · Dados fictícios' e botões Consultar habilitação e Entender o projeto." />
+        <p class="block__index">09 / 12</p>
+        <p class="eyebrow">Frontend e experiência web</p>
+        <h2 class="block__title">Kaique</h2>
+        <div class="member">
+          <aside class="member__score">
+            <div class="ring" style="--p:50.0"><b>50%</b></div>
+            <p><b>4 de 8</b> tarefas concluídas</p>
+            <button type="button" class="member__more" data-member="Kaique" aria-haspopup="dialog">Ver as 8 tarefas</button>
+          </aside>
+          <article class="box"><h3>Entregas realizadas</h3><ul class="dots"><li>Página pública do projeto</li><li>Estrutura e menu da área interna</li><li>Login web com sessão e saída</li><li>Controle de cobertura dos contratos na CI</li></ul></article>
+          <article class="box box--accent"><h3>Demandas atuais</h3><ul class="tasks"><li><b>T-027</b> Tela de cadastro de ICT <span class="pill pill--no">Backlog</span></li><li><b>T-029</b> Tela de envio do PDF da solicitação <span class="pill pill--no">Backlog</span></li><li><b>T-033</b> Relatório de gás das operações do contrato <span class="pill pill--no">Backlog</span></li><li><b>T-036</b> Tela pública de consulta de status <span class="pill pill--no">Backlog</span></li></ul></article>
+          <div class="member__foot">
+            <p><strong>Próximas ações</strong>Telas de cadastro, envio de PDF e consulta pública; relatório de gás.</p>
+            <p><strong>Dependências</strong>T-036 depende da rota pública (T-035, Alison). APIs da T-027 e T-029 já existem.</p>
+            <p><strong>Evidências</strong>PRs #7, #26, #45, #46</p>
           </div>
-          <figcaption class="screen-shot__caption">
-            <span>Protótipo da interface do sistema — desenvolvimento da experiência web. Página pública em prova de conceito, com dados fictícios.</span>
-            <span class="screen-shot__credit">Frontend • Kaique</span>
-          </figcaption>
-        </figure>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 10 — PRÓXIMOS PASSOS ============ -->
-    <section class="block" id="block-10" data-block="10">
+    <section class="block block--dense" id="block-10" data-block="10">
       <div class="block__inner container">
         <span class="block__ghost" aria-hidden="true">10</span>
-        <p class="block__index">10 / 11</p>
-        <p class="eyebrow">Próximos passos</p>
-        <h2 class="block__title">O caminho até a primeira versão (MVP).</h2>
-        <ol class="next-steps">
-          <li><span class="next-steps__num">1</span> Concluir a validação das etapas em revisão</li>
-          <li><span class="next-steps__num">2</span> Criar o login e o acesso ao sistema</li>
-          <li><span class="next-steps__num">3</span> Conectar site, sistema e registros do credenciamento</li>
-          <li><span class="next-steps__num">4</span> Testar o fluxo completo e preparar a demonstração do MVP</li>
-        </ol>
+        <p class="block__index">10 / 12</p>
+        <p class="eyebrow">O que funciona hoje</p>
+        <h2 class="block__title">Demonstrável em ambiente local, com dados fictícios.</h2>
+        <div class="today">
+          <article class="box"><h3>Funciona</h3><ul class="dots"><li>Login e controle de acesso por perfil</li><li>Cadastro de ICT pela API</li><li>Registro na blockchain local</li><li>Ciclo completo do contrato por script</li><li>Swagger (documentação viva da API)</li><li>Página pública</li></ul>
+            <h3>Parcial</h3><p>Solicitação, decisão, auditoria, renovação e indexação de eventos.</p>
+            <h3>Pendente</h3><p>Consulta pública e telas completas do fluxo.</p></article>
+          <figure class="shot"><img class="shot__swagger" src="assets/sistema/swagger-api-1412.png" alt="Swagger da API com as rotas de login, cadastro e registro on-chain"><figcaption>API · captura de 14/12</figcaption></figure>
+          <div class="today__col">
+            <figure class="shot"><img src="assets/sistema/landing-1412.png" alt="Página pública do sistema"><figcaption>Página pública · dados fictícios</figcaption></figure>
+            <pre class="term" aria-label="Saída do script de ciclo completo">SEM_SOLICITACAO
+→ PENDENTE
+→ APROVADA
+→ HABILITADA
+→ auditoria · HABILITADA
+→ renovação · HABILITADA</pre>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 11 — RESULTADO ESPERADO ============ -->
-    <section class="block block--closing" id="block-11" data-block="11">
+    <section class="block block--dense" id="block-11" data-block="11">
+      <div class="block__inner container">
+        <span class="block__ghost" aria-hidden="true">11</span>
+        <p class="block__index">11 / 12</p>
+        <p class="eyebrow">Qualidade e segurança</p>
+        <h2 class="block__title">442 de 442 testes automatizados aprovados.</h2>
+        <div class="grid grid--4 kpis"><article class="kpi"><b>108</b><span>smart contracts</span></article><article class="kpi"><b>278</b><span>API</span></article><article class="kpi"><b>45</b><span>web</span></article><article class="kpi"><b>11</b><span>pacote compartilhado</span></article></div>
+        <div class="grid grid--2">
+          <article class="box"><h3>Cobertura</h3><div class="covs"><div class="cov"><div class="ring ring--sm" style="--p:100"><b>100%</b></div><span>linhas do contrato principal</span></div><div class="cov"><div class="ring ring--sm" style="--p:94.29"><b>94,29%</b></div><span>branches do contrato principal</span></div><div class="cov"><div class="ring ring--sm" style="--p:92.37"><b>92,37%</b></div><span>linhas da API</span></div></div><p class="fine">Lint e build aprovados · API E2E 1/1. Não há testes automatizados de navegador.</p></article>
+          <article class="box box--accent"><h3>Segurança</h3><ul class="dots"><li><b>Autenticação:</b> senha com Argon2id, JWT e cookie httpOnly</li><li><b>RBAC na API:</b> perfil errado recebe 403</li><li><b>AccessControl no contrato:</b> cada papel só faz o seu</li><li><b>Integridade:</b> sha256 do documento; só hashes na rede</li></ul></article>
+        </div>
+        <p class="block__note">Reproduzido em 14/12/2026 no commit a51f1de, em ambiente isolado.</p>
+      </div>
+    </section>
+
+    <section class="block block--closing block--dense" id="block-12" data-block="12">
       <div class="block__inner container block__inner--center">
-        <p class="eyebrow">Resultado esperado</p>
-        <ol class="flow flow--center" aria-label="Resultado esperado">
-          <li class="flow__step"><span class="flow__dot"></span><span class="flow__label">Alguém consulta uma ICT</span></li>
-          <li class="flow__step"><span class="flow__dot"></span><span class="flow__label">Vê a situação atual</span></li>
-          <li class="flow__step flow__step--accent"><span class="flow__dot"></span><span class="flow__label">Confia no histórico que levou até ela</span></li>
+        <p class="block__index">12 / 12</p>
+        <p class="eyebrow">Próximos passos</p>
+        <h2 class="block__title block__title--closing">Conectar o que já foi construído.</h2>
+        <ol class="prio">
+          <li><b>P0</b>Integrações essenciais<small>API de solicitação, decisão e habilitação</small></li>
+          <li><b>P1</b>Consulta pública e telas<small>rota → tela (T-035 → T-036)</small></li>
+          <li><b>P1</b>Sepolia<small>deploy e validação (T-031)</small></li>
+          <li><b>P1</b>Vigência e alertas<small>T-030 → T-038</small></li>
+          <li><b>P2</b>Consistência<small>documentação × Board × código</small></li>
         </ol>
-        <h2 class="block__title block__title--closing">
-          Registrar, acompanhar e verificar credenciamentos de forma <span class="accent">simples, confiável e rastreável.</span>
-        </h2>
+        <p class="status-line"><span class="pill pill--ok">Blockchain local validada</span> <span class="pill pill--no">Sepolia pendente</span> <span class="pill pill--ok">26 tarefas concluídas</span> <span class="pill pill--part">13 restantes</span></p>
+        <p class="closing-msg">Registrar, acompanhar e verificar credenciamentos de forma <span class="accent">simples, confiável e rastreável.</span></p>
+        <p class="fine">Prioridades propostas para a apresentação; não alteram o GitHub Projects. Heitor: mentoria, revisão e integração.</p>
         <div class="partners" aria-label="Realização">
           <span class="partners__label">Realização</span>
           <img src="assets/brand/irede-logo.png" alt="iRede" />
@@ -356,7 +290,7 @@
 
   </div>
 
-  <!-- Slide 07: painel expandido dos integrantes. Conteúdo e comportamento em members.js. -->
+  <!-- Slides 06–09: lista completa de tarefas. Conteúdo e comportamento em members.js. -->
   <dialog class="member-modal" id="member-modal" aria-labelledby="member-modal-name">
     <div class="member-modal__panel" tabindex="-1">
       <button type="button" class="member-modal__close" aria-label="Fechar painel">&times;</button>
