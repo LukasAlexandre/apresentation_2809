@@ -135,10 +135,10 @@
     <p class="subtitle">Quem fala, o que falar e quando passar a palavra.</p>
 
     <ul class="stats">
-      <li><b id="stat-time">~6 min</b><span>tempo total estimado</span></li>
-      <li><b>11</b><span>slides</span></li>
+      <li><b id="stat-time">~7 min</b><span>tempo total estimado</span></li>
+      <li><b>12</b><span>slides</span></li>
       <li><b>4</b><span>pessoas falam</span></li>
-      <li><b>15–40 s</b><span>por fala</span></li>
+      <li><b>20–45 s</b><span>por fala</span></li>
     </ul>
 
     <div class="people" aria-label="Integrantes">
@@ -146,11 +146,11 @@
       <span style="--c: var(--gabriel)">Gabriel</span>
       <span style="--c: var(--alison)">Alison</span>
       <span style="--c: var(--kaique)">Kaique</span>
-      <span class="mentor" style="--c: rgba(255,255,255,.4)">Heitor (mentor, sem fala)</span>
+      <span class="mentor" style="--c: rgba(255,255,255,.4)">Heitor (mentoria e revisão, sem fala)</span>
     </div>
 
     <div class="links">
-      <a class="btn" href="https://ict-mvp5.vercel.app/" target="_blank" rel="noopener">Abrir apresentação ↗</a>
+      <a class="btn" href="index.html">Abrir apresentação ↗</a>
       <button class="btn btn--primary" type="button" id="copy">Copiar roteiro completo</button>
       <button class="btn" type="button" id="print">Imprimir / Salvar em PDF</button>
     </div>
@@ -160,7 +160,8 @@
       <ul>
         <li>Fale com suas palavras. O texto é o caminho, não precisa decorar.</li>
         <li>É um MVP em construção: diga <b>“desenvolvemos”</b> ou <b>“está em revisão”</b>. Nunca “está pronto”.</li>
-        <li>No slide 07, quem controla a tela abre o card da pessoa antes de ela falar.</li>
+        <li>Lukas abre (slides 01 a 05), cada um apresenta o seu slide (06 a 09) e Lukas retoma para o produto, os resultados e o encerramento (10 a 12).</li>
+        <li>Não existe ranking: cada área é uma parte do mesmo produto. Termos técnicos (blockchain, hash, Sepolia) sempre com a explicação em uma frase.</li>
       </ul>
     </div>
   </header>
@@ -181,7 +182,7 @@
   <main class="wrap" id="slides"></main>
 
   <footer class="wrap">
-    Baseado na versão atual da apresentação (11 slides) · Projeto em prova de conceito, com dados de teste.
+    Baseado na versão de 21/12/2026 da apresentação (12 slides) · Projeto em prova de conceito, com dados de teste.
   </footer>
 
   <p class="toast" id="toast" role="status" hidden></p>
@@ -194,68 +195,58 @@
 
       // Cada slide: número, título, o que aparece na tela, e as falas (quem, ação na tela, fala, segundos, próximo).
       var SLIDES = [
-        { n: "01", title: "Abertura", screen: "Credenciamento de ICTs", turns: [
+        { n: "01", title: "Abertura", screen: "Credenciamento de ICTs · MVP5", turns: [
           { who: "lukas", s: 20,
-            say: "Boa tarde! Somos a equipe da Residência Web3 e vamos apresentar o Credenciamento de ICTs. ICT é uma Instituição Científica, Tecnológica e de Inovação. Estamos criando um jeito confiável e transparente de registrar e consultar se uma instituição está credenciada.",
+            say: "Boa tarde a todos! Somos o Squad 5 da Residência Web3 e vamos apresentar a evolução do Credenciamento de ICTs. ICT é uma Instituição Científica, Tecnológica e de Inovação, ou seja, as instituições que fazem pesquisa e inovação no país.",
             next: "Lukas continua no slide 02." } ] },
-
-        { n: "02", title: "O problema", screen: "Esta instituição está credenciada agora?", turns: [
-          { who: "lukas", s: 25,
-            say: "Parece uma pergunta simples: essa instituição está credenciada agora? Mas, hoje, responder isso exige conferir registros espalhados, um por um. E o credenciamento tem várias etapas: cadastro, pedido, análise, credenciamento, auditoria e renovação.",
-            next: "Lukas continua no slide 03." } ] },
-
-        { n: "03", title: "A solução", screen: "Um registro confiável do credenciamento, aberto para consulta", turns: [
-          { who: "lukas", s: 20,
-            say: "Nossa proposta é um registro confiável do credenciamento. Cada etapa fica registrada com data e responsável, o histórico pode ser conferido, e qualquer pessoa consulta a situação atual, sem cadastro e sem login.",
-            next: "Lukas continua no slide 04." } ] },
-
-        { n: "04", title: "Como funciona", screen: "Do cadastro à consulta, em seis passos", turns: [
+        { n: "02", title: "O problema", screen: "Documentos, decisões e prazos espalhados levam à pergunta: está credenciada hoje?", turns: [
           { who: "lukas", s: 30,
-            say: "Na prática, são seis passos: a instituição se cadastra, faz o pedido, recebe a decisão, ganha um credenciamento com prazo, pode ser auditada e renovar. E qualquer pessoa consulta a situação. Sendo transparente: o cadastro já foi aprovado no projeto. Os outros passos já foram desenvolvidos e estão em validação. As telas de uso ainda serão construídas.",
-            next: "Lukas continua no slide 05." } ] },
-
-        { n: "05", title: "Por que blockchain?", screen: "Um livro de registros em que toda alteração deixa evidência", turns: [
+            say: "Imagine que alguém precisa responder uma pergunta simples: essa instituição está credenciada agora? Hoje, para ter certeza, é preciso reunir documentos, decisões e prazos que ficam em lugares diferentes. E o credenciamento não é um carimbo único: tem cadastro, pedido, análise, validade, auditoria e renovação. Sem um registro confiável, tudo vira conferência manual.",
+            next: "Lukas continua no slide 03: como resolvemos isso." } ] },
+        { n: "03", title: "Nossa solução", screen: "Sistema web, armazenamento privado e blockchain", turns: [
+          { who: "lukas", s: 40,
+            say: "Nossa solução junta duas camadas. O sistema web é onde as pessoas trabalham: cadastram, pedem, decidem e consultam. Os documentos e dados pessoais ficam guardados em área privada. E na blockchain, que é um registro compartilhado que não pode ser reescrito, fica só o que prova a situação: o prazo, o estado e a impressão digital do documento, que chamamos de hash. Se alguém mexer no arquivo, o hash muda. Assim, quem consulta confere a situação sem nunca ver o documento.",
+            next: "Lukas continua no slide 04: o que mudou desde a última apresentação." } ] },
+        { n: "04", title: "Evolução do projeto", screen: "Primeira etapa (início de outubro) × etapa atual (21 de dezembro)", turns: [
+          { who: "lukas", s: 40,
+            say: "Na primeira apresentação, em outubro, mostramos os fundamentos: a arquitetura decidida, os riscos mapeados, as regras de acesso, a página pública e o cadastro da instituição no contrato. As próximas etapas estavam prontas, mas ainda em revisão. De lá para cá, tudo isso foi revisado e integrado, e entraram peças novas: login seguro com perfis, cadastro de ICT pelo sistema com registro na blockchain, envio de PDF com impressão digital, o leitor de eventos da rede e a regra de vencimento da habilitação.",
+            next: "Passar a palavra: “Agora vou apresentar o time.”" } ] },
+        { n: "05", title: "Organização da equipe", screen: "Quatro cards: Lukas, Gabriel, Alison e Kaique", turns: [
           { who: "lukas", s: 25,
-            say: "Por que blockchain? Pense num livro de registros em que toda alteração deixa marca. Cada pedido, decisão, prazo e auditoria fica registrado com quando e quem fez. Isso traz mais confiança no histórico. Documentos completos e dados pessoais ficam fora do registro público. E, por enquanto, é uma prova de conceito com dados de teste.",
-            next: "Lukas continua no slide 06." } ] },
-
-        { n: "06", title: "Como estamos construindo", screen: "Passo a passo, com cuidado em cada entrega", turns: [
-          { who: "lukas", s: 20,
-            say: "Não saímos construindo no impulso. Primeiro planejamos o funcionamento e definimos como proteger as informações. Depois desenvolvemos, testamos e validamos cada entrega. Assim o sistema evolui por etapas.",
-            next: "Lukas continua no slide 07." } ] },
-
-        { n: "07", title: "Quem está construindo", screen: "Cards interativos dos integrantes — clique para ver as contribuições", turns: [
-          { who: "lukas", s: 25,
-            say: "Cada pessoa da equipe cuida de uma parte da solução. Eu cuidei das regras do sistema, do mapa de riscos e das etapas centrais: ativação, auditoria, renovação e consulta pública. O Heitor é nosso mentor: ele orienta a parte técnica e revisa cada entrega antes de entrar no projeto. Agora cada um conta a sua parte, começando pelo Gabriel.",
-            next: "Abrir o card do Gabriel e passar a palavra: “Gabriel, é com você.”" },
-          { who: "gabriel", s: 25, action: "Abrir o card do <b>Gabriel</b>.",
-            say: "Eu cuidei da entrada da instituição no sistema. Primeiro, o registro da instituição: cada uma fica ligada a uma única conta, então ninguém consegue agir em nome de outra. Depois, o pedido de credenciamento: na blockchain fica só uma “impressão digital” dos documentos, nunca o conteúdo. Por fim, o órgão responsável registra a decisão, que fica no histórico e pode ser conferida depois.",
-            next: "Fechar o card e passar a palavra: “Alison, sua vez.”" },
-          { who: "alison", s: 25, action: "Abrir o card da <b>Alison</b>.",
-            say: "Eu cuidei de quem pode fazer o quê no sistema. Definimos quatro papéis: administrador, órgão credenciador, instituição e auditor. Cada um só faz as ações permitidas a ele. Também pensei na proteção das chaves de acesso, separando a conta de administração das contas do dia a dia. E estruturei a base de usuários, com senhas guardadas de forma protegida.",
-            next: "Fechar o card e passar a palavra: “Kaique, com você.”" },
-          { who: "kaique", s: 25, action: "Abrir o card do <b>Kaique</b>.",
-            say: "Eu cuido da parte que as pessoas veem e usam. Fiz a página pública, que apresenta o projeto, e a estrutura da área interna, com o menu e os espaços para Solicitações, Habilitações e Auditorias. O menu funciona no celular e pelo teclado. O login está em revisão, e a conexão com o resto do sistema ainda vamos construir.",
-            next: "Fechar o card. Kaique continua no slide 08." } ] },
-
-        { n: "08", title: "O que já construímos e onde estamos", screen: "Três colunas: Já temos · Estamos validando · Vem a seguir", turns: [
-          { who: "kaique", s: 40,
-            say: "Aqui está o retrato de hoje. Já temos, aprovado no projeto: a página pública, a estrutura da área interna, o núcleo do registro da instituição e as regras, riscos e permissões. Estamos validando o pedido e a decisão, a ativação, a auditoria e renovação, a consulta pública e a base de usuários. E vem a seguir: o login, o envio de documentos pela tela e a conexão entre tudo. Estamos saindo da construção das peças para começar a conectá-las.",
-            next: "Kaique continua no slide 09." } ] },
-
-        { n: "09", title: "O sistema na prática", screen: "Imagem real da interface pública do sistema", turns: [
-          { who: "kaique", s: 20,
-            say: "Esta é a interface que desenvolvi para o sistema. É a página pública, onde qualquer pessoa vai poder consultar a habilitação de uma instituição. Ela ainda é uma prova de conceito, em rede de teste e com dados fictícios.",
-            next: "Kaique continua no slide 10." } ] },
-
-        { n: "10", title: "Próximos passos", screen: "O caminho até a primeira versão (MVP)", turns: [
-          { who: "kaique", s: 25,
-            say: "Até a primeira versão, o MVP, temos quatro passos: concluir a validação do que está em revisão, criar o login e o acesso ao sistema, conectar site, sistema e registros, e testar o fluxo completo para preparar a demonstração.",
-            next: "Passar a palavra: “Lukas, pode fechar.”" } ] },
-
-        { n: "11", title: "Resultado esperado / Encerramento", screen: "Consulta → situação atual → confiança no histórico", turns: [
-          { who: "lukas", s: 20,
-            say: "No fim, queremos isto: alguém consulta uma instituição, vê a situação atual e confia no histórico que levou até ela. Registrar, acompanhar e verificar credenciamentos de forma simples, confiável e rastreável. Obrigado! Ficamos abertos a perguntas.",
+            say: "Para entregar isso, dividimos o trabalho em quatro frentes que se complementam. Eu cuido da arquitetura e das regras de negócio. O Gabriel, da blockchain e da automação. A Alison, da segurança e da integração entre as partes. E o Kaique, da interface e da experiência web. Tudo com a mentoria e a revisão do Heitor. Cada um agora mostra o que entregou.",
+            next: "Passar a palavra: “Lukas, pode seguir.”" } ] },
+        { n: "06", title: "Lukas Alexandre", screen: "Ciclo de credenciamento em 7 etapas + quatro áreas de entrega", turns: [
+          { who: "lukas", s: 45,
+            action: "Apontar o ciclo no alto do slide, da esquerda para a direita.",
+            say: "Esse ciclo é o coração do projeto: da inscrição da ICT até a consulta pública. As sete etapas já existem e funcionam no contrato inteligente, que é o programa na blockchain que aplica as regras. Minha parte foi desenhar essa arquitetura e mapear os riscos, escrever as regras de ativação, auditoria, renovação e vencimento, ligar o sistema à blockchain e cuidar do login e do envio de documentos com impressão digital.",
+            next: "Passar a palavra: “Gabriel, mostra como isso vira um registro na rede.”" } ] },
+        { n: "07", title: "Gabriel", screen: "Da operação ao registro verificável + resultado do ciclo completo", turns: [
+          { who: "gabriel", s: 45,
+            action: "Apontar os quatro passos no alto e, depois, a faixa com o resultado do ciclo.",
+            say: "Eu cuido de como uma ação vira um registro que qualquer um pode verificar. Alguém faz uma operação, por exemplo aprovar uma solicitação. O contrato confere se a pessoa tem permissão. Se tiver, a decisão é gravada na blockchain, com data e responsável. E um leitor de eventos avisa o sistema. Eu criei os contratos de solicitação e decisão, os scripts que automatizam a implantação e o cadastro, e o teste do ciclo completo. Essa faixa é o resultado real de uma execução que fizemos hoje: do pedido pendente até a habilitação e a renovação.",
+            next: "Passar a palavra: “Alison, e quem pode fazer cada coisa?”" } ] },
+        { n: "08", title: "Alison", screen: "Perfis → login e permissão → dados privados e blockchain", turns: [
+          { who: "alison", s: 45,
+            action: "Apontar os quatro perfis à esquerda e a caixa do meio.",
+            say: "Eu cuido para que cada pessoa só faça o que pode. Existem quatro perfis: a ICT, o órgão credenciador, o auditor e o administrador. Todo acesso passa por login e por uma checagem de permissão: se o perfil está errado, o sistema barra. Eu defini as regras de custódia das chaves, montei a base de usuários com senhas guardadas com proteção forte, e fiz a ponte entre o sistema e a blockchain: o pacote compartilhado com o contrato, a leitura da rede e o cadastro de ICT, que usa um identificador anônimo na rede.",
+            next: "Passar a palavra: “Kaique, e o que o usuário vê?”" } ] },
+        { n: "09", title: "Kaique", screen: "Capturas reais: página pública, login e área interna", turns: [
+          { who: "kaique", s: 45,
+            action: "Apontar cada captura. São telas reais do sistema rodando, com dados fictícios.",
+            say: "Eu cuido da parte que as pessoas enxergam. Esta é a página pública, que explica o projeto sem jargão e deixa claro que é uma prova de conceito. Este é o login, com sessão segura. E esta é a área interna, já com o menu de Solicitações, Habilitações e Auditorias. Sendo honesto: o menu e a estrutura estão prontos, mas as telas de dentro ainda estão em construção. Também montei uma verificação automática que impede o projeto de piorar a cobertura de testes dos contratos.",
+            next: "Passar a palavra: “Lukas, mostra o produto rodando.”" } ] },
+        { n: "10", title: "O produto na prática", screen: "Capturas reais + o que tem tela, o que funciona sem tela e o que está em construção", turns: [
+          { who: "lukas", s: 40,
+            action: "Se o ambiente local estiver no ar, abrir a página pública e fazer o login ao vivo. Se não, usar as capturas do slide.",
+            say: "Agora o produto de verdade. Aqui estão a página pública e a área interna, depois do login. Vale separar em três grupos: o que já tem tela, que é a página pública, o login e o menu; o que funciona mas ainda não tem tela, como o cadastro de ICT, o registro na blockchain e o ciclo completo, que rodam pelo sistema e por scripts; e o que ainda está em construção, que são as telas de solicitação, decisão e consulta. Tudo isso em ambiente local, com dados fictícios.",
+            next: "Lukas continua no slide 11." } ] },
+        { n: "11", title: "Resultados e validações", screen: "473 testes, 7/7 etapas no contrato, coberturas e segurança", turns: [
+          { who: "lukas", s: 40,
+            say: "Como sabemos que o que entregamos funciona? Rodamos hoje todos os testes automatizados: são 473, e todos passaram. As sete etapas do ciclo estão validadas no contrato, que tem cobertura total das linhas de código. O gráfico do meio mostra o caminho que falta: o contrato está completo, o sistema cobre uma etapa inteira e duas parcialmente, e as telas têm só a estrutura. Na segurança: senhas protegidas, acesso por perfil no sistema e no contrato, e nenhum documento vai para a rede, só o hash.",
+            next: "Lukas continua no slide 12." } ] },
+        { n: "12", title: "Próximos passos e encerramento", screen: "Disponível · Em desenvolvimento · Próximas entregas", turns: [
+          { who: "lukas", s: 35,
+            say: "Resumindo onde estamos: o que está disponível já forma a base. Em desenvolvimento, estamos espelhando no sistema os registros lidos da blockchain. E as próximas entregas conectam o que foi construído: solicitação, decisão e habilitação pelo sistema, a consulta pública, os alertas de vencimento, as telas do fluxo e a publicação na Sepolia, que é o ambiente público de testes da blockchain. O objetivo continua o mesmo: registrar, acompanhar e verificar credenciamentos de forma simples, confiável e rastreável. Obrigado! Ficamos à disposição para perguntas.",
             next: "Fim. Abrir para perguntas." } ] }
       ];
 
@@ -334,8 +325,8 @@
         var lines = [
           "*ROTEIRO DA APRESENTAÇÃO — CREDENCIAMENTO DE ICTs*",
           "Residência Web3 — Guia rápido da equipe",
-          "Tempo estimado: ~" + fmt(totalSeconds()) + " · 11 slides",
-          "Apresentação: https://ict-mvp5.vercel.app/",
+          "Tempo estimado: ~" + fmt(totalSeconds()) + " · 12 slides",
+          "Apresentação: versão local de 21/12/2026 (index.html), aguardando aprovação",
           ""
         ];
         SLIDES.forEach(function (sl) {
