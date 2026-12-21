@@ -2,204 +2,124 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Roteiro da Equipe</title>
-  <meta name="description" content="Roteiro da Apresentação — Credenciamento de ICTs. Guia rápido de falas da equipe." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Roteiro — Teleprompter</title>
+  <meta name="description" content="Roteiro da apresentação do Credenciamento de ICTs em modo teleprompter." />
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#091526" />
   <style>
     @font-face { font-family: "Supreme"; font-weight: 400; font-display: swap; src: url("../assets/fonts/Supreme-Regular.woff2") format("woff2"); }
     @font-face { font-family: "Supreme"; font-weight: 700; font-display: swap; src: url("../assets/fonts/Supreme-Bold.woff2") format("woff2"); }
     @font-face { font-family: "Kdam Thmor Pro"; font-weight: 400; font-display: swap; src: url("../assets/fonts/KdamThmorPro.woff2") format("woff2"); }
 
     :root {
-      --bg: #0e1e32;
-      --bg-deep: #091526;
-      --card: rgba(255, 255, 255, 0.04);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --text: #ffffff;
-      --text-2: rgba(255, 255, 255, 0.8);
-      --text-3: rgba(255, 255, 255, 0.58);
-      --yellow: #d6d752;
-      --cyan: #00c2ad;
-      --lukas: #d6d752;
-      --gabriel: #38bdf8;
-      --alison: #f472b6;
-      --kaique: #01ffbc;
+      --bg: #091526; --bg-2: #0e1e32;
+      --text: #fff; --text-2: rgba(255,255,255,.78); --text-3: rgba(255,255,255,.55);
+      --line: rgba(255,255,255,.14);
+      --yellow: #d6d752; --cyan: #00c2ad;
+      --lukas: #d6d752; --gabriel: #38bdf8; --alison: #f472b6; --kaique: #01ffbc;
       --font-display: "Kdam Thmor Pro", "Segoe UI", sans-serif;
       --font-body: "Supreme", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --base: clamp(24px, 1rem + 2vw, 54px);
+      --scale: 1;
+      --c: var(--lukas);
     }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+    html, body { height: 100%; margin: 0; }
     body {
-      margin: 0;
-      background: var(--bg-deep);
-      background-image: radial-gradient(ellipse at top, #13304d 0%, var(--bg-deep) 60%);
-      background-attachment: fixed;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 17px;
-      line-height: 1.55;
-      -webkit-text-size-adjust: 100%;
+      display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; overflow: hidden;
+      background: radial-gradient(ellipse at top, #13304d 0%, var(--bg) 62%);
+      color: var(--text); font-family: var(--font-body); -webkit-text-size-adjust: 100%;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-    /* Cabeçalho */
-    header { padding: 36px 0 20px; }
-    .eyebrow { margin: 0 0 8px; color: var(--cyan); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
-    h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.5rem); line-height: 1.15; }
-    h1 .accent { background: linear-gradient(90deg, var(--yellow), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .subtitle { margin: 8px 0 0; color: var(--text-2); }
+    /* Topo */
+    .top { display: flex; align-items: center; gap: 12px; padding: 10px clamp(12px, 2.5vw, 32px); border-bottom: 1px solid var(--line); background: rgba(9,21,38,.7); position: relative; }
+    .top__num { font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.2rem); line-height: 1; color: var(--yellow); white-space: nowrap; }
+    .top__num small { font-size: .55em; color: var(--text-3); }
+    .who { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px; border-radius: 999px; background: var(--c); color: #0e1e32; font-weight: 700; font-size: clamp(.95rem, .85rem + .4vw, 1.25rem); white-space: nowrap; }
+    .top__time { color: var(--text-2); font-size: clamp(.9rem, .8rem + .3vw, 1.15rem); white-space: nowrap; }
+    .top__title { flex: 1; min-width: 0; margin: 0; color: var(--text-3); font-size: clamp(.85rem, .8rem + .25vw, 1.05rem); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tools { display: flex; gap: 6px; margin-left: auto; }
+    .ib { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.05); cursor: pointer; font-weight: 700; font-size: 1rem; }
+    .ib:hover { background: rgba(255,255,255,.12); }
+    .ib[hidden] { display: none; }
+    .progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; background: var(--c); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .25s ease; }
 
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
-    .stats li { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 12px; }
-    .stats b { display: block; font-size: 1.25rem; color: var(--yellow); }
-    .stats span { color: var(--text-3); font-size: 0.82rem; }
-    @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    /* Palco */
+    .stage { overflow-y: auto; overscroll-behavior: contain; display: flex; padding: clamp(16px, 3vh, 40px) clamp(16px, 5vw, 80px); touch-action: pan-y; }
+    .slide { margin: auto; width: 100%; max-width: 1400px; }
+    .cue { margin: 0 0 clamp(14px, 2.4vh, 26px); padding: 8px 14px; border-left: 3px solid var(--c); background: rgba(255,255,255,.05); color: var(--text-2); font-size: clamp(.9rem, .8rem + .35vw, 1.2rem); border-radius: 0 10px 10px 0; }
+    .cue b { color: var(--c); font-size: .8em; letter-spacing: .1em; text-transform: uppercase; margin-right: 8px; }
+    .speech p { margin: 0 0 .85em; font-size: var(--fit, calc(var(--base) * var(--scale))); line-height: 1.5; font-weight: 400; letter-spacing: .005em; }
+    .speech p:last-child { margin-bottom: 0; }
+    .speech mark { background: none; color: var(--yellow); font-weight: 700; }
 
-    .people { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; color: var(--text-2); font-size: 0.92rem; }
-    .people span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--c); }
-    .people .mentor { color: var(--text-3); }
-
-    .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 10px 16px;
-      border-radius: 999px; border: 1px solid var(--card-border); background: var(--card);
-      color: var(--text); font: inherit; font-size: 0.92rem; font-weight: 700; text-decoration: none; cursor: pointer;
-    }
-    .btn--primary { background: var(--yellow); border-color: var(--yellow); color: #0e1e32; }
-    .btn:focus-visible, .chip:focus-visible, .nav a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-
-    .summary { margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card); font-size: 0.95rem; color: var(--text-2); }
-    .summary b { display: block; margin-bottom: 4px; color: var(--yellow); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; }
-    .key { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: rgba(0,194,173,.1); color: var(--text); font-size: 0.92rem; }
-    .key b { color: var(--cyan); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; margin-right: 6px; }
-    .rules { margin: 18px 0 0; padding: 12px 14px; border-left: 3px solid var(--cyan); background: rgba(0, 194, 173, 0.08); border-radius: 0 10px 10px 0; font-size: 0.92rem; color: var(--text-2); }
-    .rules b { color: var(--text); }
-    .rules ul { margin: 6px 0 0; padding-left: 18px; }
-
-    /* Barra fixa: filtro + navegação */
-    .bar { position: sticky; top: 0; z-index: 5; background: rgba(9, 21, 38, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--card-border); padding: 10px 0; }
-    .filter, .nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-    .filter::-webkit-scrollbar, .nav::-webkit-scrollbar { display: none; }
-    .nav { margin-top: 8px; }
-    .chip {
-      flex: none; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--card-border);
-      background: transparent; color: var(--text-2); font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer;
-    }
-    .chip[aria-pressed="true"] { background: var(--c, var(--text)); border-color: var(--c, var(--text)); color: #0e1e32; }
-    .nav a {
-      flex: none; display: grid; place-items: center; min-width: 38px; height: 34px; padding: 0 8px; border-radius: 8px;
-      border: 1px solid var(--card-border); color: var(--text-2); text-decoration: none; font-size: 0.85rem; font-weight: 700;
-      border-bottom: 3px solid var(--c);
-    }
-    .nav a[hidden] { display: none; }
-
-    /* Cards dos slides */
-    main { padding: 18px 0 40px; }
-    .slide { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px 16px; margin: 0 0 14px; }
-    .slide[hidden], .turn[hidden] { display: none; }
-    .slide__head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 4px; }
-    .slide__num { font-family: var(--font-display); color: var(--yellow); font-size: 1.5rem; line-height: 1; }
-    .slide__title { margin: 0; font-size: 1.12rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-    .slide__time { margin-left: auto; color: var(--text-3); font-size: 0.82rem; }
-    .slide__screen { margin: 2px 0 0; color: var(--text-3); font-size: 0.86rem; }
-
-    .turn { margin: 14px 0 0; padding: 12px 0 0 14px; border-left: 4px solid var(--c); }
-    .turn + .turn { margin-top: 18px; }
-    .label { margin: 0; color: var(--text-3); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-    .who { display: inline-block; margin: 2px 0 10px; padding: 2px 10px; border-radius: 999px; background: var(--c); color: #0e1e32; font-weight: 700; font-size: 0.92rem; }
-    .action { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: rgba(214, 215, 82, 0.1); color: var(--text-2); font-size: 0.88rem; }
-    .action b { color: var(--yellow); }
-    .speech { margin: 4px 0 12px; font-size: 1.04rem; color: var(--text); }
-    .next { margin: 4px 0 0; color: var(--cyan); font-size: 0.94rem; }
+    /* Rodapé */
+    .bottom { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 10px clamp(12px, 2.5vw, 32px); border-top: 1px solid var(--line); background: rgba(9,21,38,.7); }
+    .next { margin: 0; text-align: center; color: var(--cyan); font-size: clamp(.9rem, .8rem + .35vw, 1.2rem); line-height: 1.35; }
     .next::before { content: "→ "; }
+    .nav { min-width: 52px; height: 52px; font-size: 1.4rem; }
+    .nav[disabled] { opacity: .3; cursor: default; }
 
-    footer { padding: 0 0 40px; color: var(--text-3); font-size: 0.82rem; text-align: center; }
-    .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--yellow); color: #0e1e32; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; }
-    .toast[hidden] { display: none; }
+    /* Seletor de slides */
+    .sheet { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(5,12,22,.86); backdrop-filter: blur(6px); }
+    .sheet[hidden] { display: none; }
+    .sheet__box { width: min(760px, 100%); max-height: 100%; overflow-y: auto; padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg-2); }
+    .sheet__head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 12px; font-weight: 700; color: var(--text-2); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .pick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); border-left: 5px solid var(--c); background: rgba(255,255,255,.04); text-align: left; cursor: pointer; }
+    .pick b { font-family: var(--font-display); font-weight: 400; color: var(--yellow); font-size: 1.1rem; }
+    .pick span { font-size: .82rem; color: var(--text-2); line-height: 1.25; }
+    .pick[aria-current="true"] { background: rgba(255,255,255,.14); border-color: var(--c); }
 
-    /* Impressão / PDF: fundo branco, tudo visível */
-    @media print {
-      :root { --text: #000; --text-2: #222; --text-3: #555; --card-border: #ccc; --cyan: #006b60; --yellow: #6b6a00; }
-      body { background: #fff; color: #000; font-size: 12pt; }
-      .bar, .links, .toast { display: none !important; }
-      .slide { break-inside: avoid; background: #fff; }
-      .stats li { background: #fff; }
-      .who { border: 1px solid #000; background: #fff !important; color: #000; }
-      .action { background: #f3f3f3; }
-      h1 .accent { color: #000; background: none; }
+    @media (max-width: 640px) {
+      .top { flex-wrap: wrap; row-gap: 6px; }
+      .top__title { order: 5; flex-basis: 100%; }
+      .ib { min-width: 42px; height: 42px; }
+      .bottom { gap: 8px; }
     }
+    @media (prefers-reduced-motion: reduce) { .progress { transition: none; } }
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <p class="eyebrow">Residência Web3 — Guia rápido da equipe</p>
-    <h1>Roteiro da Apresentação — <span class="accent">Credenciamento de ICTs</span></h1>
-    <p class="subtitle">Quem fala, o que falar e quando passar a palavra. Foco: a evolução do projeto desde a primeira apresentação, para a diretoria da residência.</p>
-
-    <div class="summary"><b>Em uma frase</b>Saímos dos fundamentos (arquitetura, riscos, página pública) para um ciclo de credenciamento completo e testado no contrato, com login, cadastro de ICT, envio de PDF com hash e leitor de eventos. Falta conectar sistema e telas a cada etapa.</div>
-
-    <ul class="stats">
-      <li><b id="stat-time">~7 min</b><span>tempo total estimado</span></li>
-      <li><b>12</b><span>slides</span></li>
-      <li><b>4</b><span>pessoas falam</span></li>
-      <li><b>20–45 s</b><span>por fala</span></li>
-    </ul>
-
-    <div class="people" aria-label="Integrantes">
-      <span style="--c: var(--lukas)">Lukas</span>
-      <span style="--c: var(--gabriel)">Gabriel</span>
-      <span style="--c: var(--alison)">Alison</span>
-      <span style="--c: var(--kaique)">Kaique</span>
-      <span class="mentor" style="--c: rgba(255,255,255,.4)">Heitor (mentoria e revisão, sem fala)</span>
+  <header class="top">
+    <span class="top__num" id="num"></span>
+    <span class="who" id="who"></span>
+    <span class="top__time" id="time"></span>
+    <h1 class="top__title" id="title"></h1>
+    <div class="tools">
+      <button class="ib" id="dec" type="button" aria-label="Diminuir fonte">A−</button>
+      <button class="ib" id="inc" type="button" aria-label="Aumentar fonte">A+</button>
+      <button class="ib" id="menu" type="button" aria-label="Escolher slide" aria-haspopup="dialog">☰</button>
+      <button class="ib" id="fs" type="button" aria-label="Tela cheia" hidden>⛶</button>
     </div>
-
-    <div class="links">
-      <a class="btn" href="../">Abrir apresentação ↗</a>
-      <button class="btn btn--primary" type="button" id="copy">Copiar roteiro completo</button>
-      <button class="btn" type="button" id="print">Imprimir / Salvar em PDF</button>
-    </div>
-
-    <div class="rules">
-      <b>Combinados rápidos</b>
-      <ul>
-        <li>Fale com suas palavras. O texto é o caminho, não precisa decorar.</li>
-        <li>É um MVP em construção: diga <b>“desenvolvemos”</b> ou <b>“está em revisão”</b>. Nunca “está pronto”.</li>
-        <li>Lukas abre (slides 01 a 05), cada um apresenta o seu slide (06 a 09) e Lukas retoma para o produto, os resultados e o encerramento (10 a 12).</li>
-        <li>Não existe ranking: cada área é uma parte do mesmo produto. Termos técnicos (blockchain, hash, Sepolia) sempre com a explicação em uma frase.</li>
-      </ul>
-    </div>
+    <i class="progress" id="bar" aria-hidden="true"></i>
   </header>
 
-  <div class="bar">
-    <div class="wrap">
-      <div class="filter" role="group" aria-label="Filtrar por integrante">
-        <button class="chip" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-        <button class="chip" type="button" data-filter="lukas" style="--c: var(--lukas)" aria-pressed="false">Lukas</button>
-        <button class="chip" type="button" data-filter="gabriel" style="--c: var(--gabriel)" aria-pressed="false">Gabriel</button>
-        <button class="chip" type="button" data-filter="alison" style="--c: var(--alison)" aria-pressed="false">Alison</button>
-        <button class="chip" type="button" data-filter="kaique" style="--c: var(--kaique)" aria-pressed="false">Kaique</button>
-      </div>
-      <nav class="nav" id="nav" aria-label="Ir para o slide"></nav>
-    </div>
-  </div>
+  <main class="stage" id="stage" aria-live="polite">
+    <article class="slide" id="slide"></article>
+  </main>
 
-  <main class="wrap" id="slides"></main>
-
-  <footer class="wrap">
-    Baseado na versão de 21/12/2026 da apresentação (12 slides) · Projeto em prova de conceito, com dados de teste.
+  <footer class="bottom">
+    <button class="ib nav" id="prev" type="button" aria-label="Slide anterior">←</button>
+    <p class="next" id="next"></p>
+    <button class="ib nav" id="nxt" type="button" aria-label="Próximo slide">→</button>
   </footer>
 
-  <p class="toast" id="toast" role="status" hidden></p>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Escolher slide" hidden>
+    <div class="sheet__box">
+      <div class="sheet__head"><span>Ir para o slide</span><button class="ib" id="close" type="button" aria-label="Fechar">✕</button></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
 
   <script>
     (function () {
       "use strict";
-
       var NAMES = { lukas: "Lukas", gabriel: "Gabriel", alison: "Alison", kaique: "Kaique" };
-
-      // Cada slide: número, título, o que aparece na tela, e as falas (quem, ação na tela, fala, segundos, próximo).
       var SLIDES = [
         { n: "01", title: "Abertura", screen: "Credenciamento de ICTs · MVP5", turns: [
           { who: "lukas", s: 20,
@@ -256,142 +176,136 @@
             next: "Fim. Abrir para perguntas." } ] }
       ];
 
-      var KEYS = {
-        "01": "Evolução e acompanhamento do MVP5 desde a primeira apresentação.",
-        "02": "Sem um registro confiável, saber se uma ICT está credenciada hoje exige conferência manual.",
-        "03": "Sistema web para operar, blockchain para provar. Documentos nunca ficam públicos.",
-        "04": "Dos fundamentos ao ciclo completo testado: login, cadastro de ICT, PDF com hash e leitor de eventos.",
-        "05": "Quatro frentes complementares, um único produto.",
-        "06": "As 7 etapas do ciclo de credenciamento já funcionam no contrato.",
-        "07": "Cada operação vira um registro verificável. O ciclo completo foi executado em ambiente de testes.",
-        "08": "Cada perfil só acessa o que pode: login e permissão antes de qualquer dado.",
-        "09": "Já existem interface pública, login e área interna. As telas internas estão em construção.",
-        "10": "Clareza sobre o que tem tela, o que funciona sem tela e o que está em construção.",
-        "11": "473 testes aprovados: contrato validado, sistema parcial, telas só com estrutura.",
-        "12": "Próximo foco: conectar o que foi construído até o fluxo completo e a publicação na Sepolia."
-      };
-      var main = document.getElementById("slides");
-      var nav = document.getElementById("nav");
 
-      function totalSeconds(who) {
-        var t = 0;
-        SLIDES.forEach(function (sl) {
-          sl.turns.forEach(function (tu) { if (!who || tu.who === who) t += tu.s; });
-        });
-        return t;
+      // Termos destacados de forma discreta (só cor, sem alterar o texto).
+      var KEYWORDS = ["contrato inteligente", "impressão digital", "ciclo completo", "leitor de eventos", "ambiente de testes", "dados fictícios", "em construção", "blockchain", "hash", "Sepolia", "473", "login", "perfis", "permissão", "MVP", "ICT", "Web3", "testes", "contrato", "ciclo", "sete etapas", "outubro", "21 de dezembro", "próximas entregas"]
+        .sort(function (a, b) { return b.length - a.length; });
+      var KW = new RegExp("(?<![\\p{L}\\p{N}])(" + KEYWORDS.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+
+      function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+      function paragraphs(text) {
+        var sentences = text.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [text];
+        var out = [];
+        for (var i = 0; i < sentences.length; i += 2) out.push((sentences[i] + (sentences[i + 1] || "")).trim());
+        return out;
       }
-      function fmt(sec) {
-        var m = Math.floor(sec / 60), s = sec % 60;
-        return m ? m + " min" + (s ? " " + s + " s" : "") : s + " s";
+      function html(text) { return esc(text).replace(KW, "<mark>$1</mark>"); }
+      function fmt(sec) { var m = Math.floor(sec / 60), s = sec % 60; return m ? m + " min" + (s ? " " + s + " s" : "") : s + " s"; }
+
+      var $ = function (id) { return document.getElementById(id); };
+      var cur = 0, N = SLIDES.length;
+
+      function render(i, noHash) {
+        cur = Math.max(0, Math.min(N - 1, i));
+        var sl = SLIDES[cur], mult = sl.turns.length > 1;
+        var t = sl.turns[0];
+        document.documentElement.style.setProperty("--c", "var(--" + t.who + ")");
+        $("num").innerHTML = sl.n + ' <small>/ ' + String(N).padStart(2, "0") + '</small>';
+        $("who").textContent = sl.turns.map(function (x) { return NAMES[x.who]; }).join(" + ");
+        $("time").textContent = "~" + fmt(sl.turns.reduce(function (a, x) { return a + x.s; }, 0));
+        $("title").textContent = sl.title; $("title").hidden = sl.title.indexOf(NAMES[t.who]) === 0;
+        var h = "";
+        sl.turns.forEach(function (tu) {
+          if (tu.action) h += '<p class="cue"><b>Ação</b>' + esc(tu.action) + '</p>';
+          if (mult) h += '<p class="cue"><b>' + NAMES[tu.who] + '</b></p>';
+          h += '<div class="speech">' + paragraphs(tu.say).map(function (p) { return "<p>" + html(p) + "</p>"; }).join("") + '</div>';
+        });
+        $("slide").innerHTML = h;
+        $("next").textContent = sl.turns[sl.turns.length - 1].next;
+        $("prev").disabled = cur === 0;
+        $("nxt").disabled = cur === N - 1;
+        $("bar").style.setProperty("--p", (cur + 1) / N);
+        $("stage").scrollTop = 0;
+        fit();
+        document.title = "Roteiro " + sl.n + " — " + sl.title;
+        document.querySelectorAll(".pick").forEach(function (b, k) { b.setAttribute("aria-current", String(k === cur)); });
+        if (!noHash) { try { history.replaceState(null, "", "#" + (cur + 1)); } catch (e) { /* ignora */ } }
       }
 
-      // Monta os cards e a navegação.
-      SLIDES.forEach(function (sl) {
-        var art = document.createElement("article");
-        art.className = "slide";
-        art.id = "slide-" + sl.n;
-        art.dataset.who = sl.turns.map(function (t) { return t.who; }).join(" ");
-        var time = sl.turns.reduce(function (a, t) { return a + t.s; }, 0);
-        var html =
-          '<div class="slide__head"><span class="slide__num">' + sl.n + '</span>' +
-          '<h2 class="slide__title">' + sl.title + '</h2>' +
-          '<span class="slide__time">~' + fmt(time) + '</span></div>' +
-          '<p class="slide__screen">Na tela: ' + sl.screen + '</p>' +
-          '<p class="key"><b>Mensagem-chave</b>' + KEYS[sl.n] + '</p>';
-        sl.turns.forEach(function (t) {
-          html +=
-            '<section class="turn" data-who="' + t.who + '" style="--c: var(--' + t.who + ')">' +
-            '<p class="label">Responsável</p><span class="who">' + NAMES[t.who] + '</span>' +
-            (t.action ? '<p class="action"><b>Na tela:</b> ' + t.action + '</p>' : '') +
-            '<p class="label">Fala · ~' + t.s + ' s</p><p class="speech">“' + t.say + '”</p>' +
-            '<p class="label">Transição</p><p class="next">' + t.next + '</p></section>';
-        });
-        art.innerHTML = html;
-        main.appendChild(art);
+      // Ajuste automático: usa a maior fonte (até o tamanho escolhido) em que o texto cabe sem rolar.
+      // Se nem na fonte mínima couber, a área rola como último recurso.
+      function fit() {
+        var root = document.documentElement, st = $("stage"), p = st.querySelector(".speech p");
+        root.style.removeProperty("--fit");
+        if (!p) return;
+        var start = parseFloat(getComputedStyle(p).fontSize), min = Math.max(18, start * .72), px = start;
+        while (st.scrollHeight > st.clientHeight + 1 && px > min) { px -= 1; root.style.setProperty("--fit", px + "px"); }
+      }
+      window.addEventListener("resize", fit);
+      document.addEventListener("fullscreenchange", fit);
 
-        var a = document.createElement("a");
-        a.href = "#slide-" + sl.n;
-        a.textContent = sl.n;
-        a.dataset.who = art.dataset.who;
-        a.style.setProperty("--c", "var(--" + sl.turns[0].who + ")");
-        a.setAttribute("aria-label", "Slide " + sl.n + " — " + sl.title);
-        nav.appendChild(a);
+      // Seletor
+      SLIDES.forEach(function (sl, k) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "pick";
+        b.style.setProperty("--c", "var(--" + sl.turns[0].who + ")");
+        b.innerHTML = "<b>" + sl.n + "</b><span>" + esc(sl.title) + " · " + NAMES[sl.turns[0].who] + "</span>";
+        b.addEventListener("click", function () { closeSheet(); render(k); });
+        $("grid").appendChild(b);
       });
+      var lastFocus;
+      function openSheet() { lastFocus = document.activeElement; $("sheet").hidden = false; var c = document.querySelector('.pick[aria-current="true"]'); (c || $("close")).focus(); }
+      function closeSheet() { $("sheet").hidden = true; if (lastFocus) lastFocus.focus(); }
+      $("menu").addEventListener("click", openSheet);
+      $("close").addEventListener("click", closeSheet);
+      $("sheet").addEventListener("click", function (e) { if (e.target === $("sheet")) closeSheet(); });
 
-      document.getElementById("stat-time").textContent = "~" + fmt(totalSeconds());
-
-      // Filtro por integrante (também via link: roteiro/?quem=gabriel).
-      var chips = document.querySelectorAll("[data-filter]");
-      var current = "todos";
-      function applyFilter(who) {
-        current = NAMES[who] ? who : "todos";
-        chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.filter === current)); });
-        document.querySelectorAll(".slide, .nav a").forEach(function (el) {
-          el.hidden = current !== "todos" && el.dataset.who.split(" ").indexOf(current) === -1;
-        });
-        document.querySelectorAll(".turn").forEach(function (el) {
-          el.hidden = current !== "todos" && el.dataset.who !== current;
-        });
-        var url = new URL(location.href);
-        if (current === "todos") url.searchParams.delete("quem"); else url.searchParams.set("quem", current);
-        try { history.replaceState(null, "", url); } catch (e) { /* ignora */ }
-      }
-      chips.forEach(function (c) {
-        c.addEventListener("click", function () { applyFilter(c.dataset.filter); });
+      // Navegação
+      $("prev").addEventListener("click", function () { render(cur - 1); });
+      $("nxt").addEventListener("click", function () { render(cur + 1); });
+      document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var open = !$("sheet").hidden;
+        if (e.key === "Escape" && open) { closeSheet(); return; }
+        if (open) return;
+        var k = e.key;
+        if (k === "ArrowRight" || k === "PageDown") { e.preventDefault(); render(cur + 1); }
+        else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); render(cur - 1); }
+        else if (k === "Home") { e.preventDefault(); render(0); }
+        else if (k === "End") { e.preventDefault(); render(N - 1); }
+        else if (k === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); render(e.shiftKey ? cur - 1 : cur + 1); }
+        else if (k === "f" || k === "F") toggleFs();
+        else if (k === "+" || k === "=") size(.1);
+        else if (k === "-" || k === "_") size(-.1);
+        else if (k === "g" || k === "G" || k === "m") openSheet();
       });
-      applyFilter(new URLSearchParams(location.search).get("quem") || "todos");
+      // Gestos (celular): deslizar para os lados.
+      var sx, sy, st;
+      var stage = $("stage");
+      stage.addEventListener("touchstart", function (e) { var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+      stage.addEventListener("touchend", function (e) {
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st < 700) render(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+      window.addEventListener("hashchange", function () { var n = parseInt(location.hash.slice(1), 10); if (n) render(n - 1, true); });
 
-      // Copiar roteiro completo (texto puro, bom para colar no WhatsApp).
-      function plainText() {
-        var lines = [
-          "*ROTEIRO DA APRESENTAÇÃO — CREDENCIAMENTO DE ICTs*",
-          "Residência Web3 — Guia rápido da equipe",
-          "Tempo estimado: ~" + fmt(totalSeconds()) + " · 12 slides",
-          "Apresentação: versão local de 21/12/2026 (index.html), aguardando aprovação",
-          ""
-        ];
-        SLIDES.forEach(function (sl) {
-          lines.push("*SLIDE " + sl.n + " — " + sl.title.toUpperCase() + "*");
-          sl.turns.forEach(function (t) {
-            lines.push("RESPONSÁVEL: " + NAMES[t.who]);
-            if (t.action) lines.push("NA TELA: " + t.action.replace(/<[^>]+>/g, ""));
-            lines.push("FALA: “" + t.say + "”");
-            lines.push("TRANSIÇÃO: " + t.next);
-            lines.push("");
-          });
-        });
-        return lines.join("\n");
+      // Tamanho da fonte (guardado no aparelho)
+      var scale = 1;
+      try { scale = parseFloat(localStorage.getItem("roteiro-scale")) || 1; } catch (e) { /* ignora */ }
+      function size(d) {
+        scale = Math.max(.6, Math.min(1.8, Math.round((scale + d) * 10) / 10));
+        document.documentElement.style.setProperty("--scale", scale); if ($("slide").firstChild) fit();
+        try { localStorage.setItem("roteiro-scale", scale); } catch (e) { /* ignora */ }
       }
-      var toast = document.getElementById("toast");
-      var toastTimer;
-      function say(msg) {
-        toast.textContent = msg;
-        toast.hidden = false;
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toast.hidden = true; }, 2200);
+      size(0);
+      $("inc").addEventListener("click", function () { size(.1); });
+      $("dec").addEventListener("click", function () { size(-.1); });
+
+      // Tela cheia (indisponível no iPhone: o botão some)
+      var de = document.documentElement;
+      var canFs = !!(de.requestFullscreen || de.webkitRequestFullscreen);
+      $("fs").hidden = !canFs;
+      function toggleFs() {
+        if (!canFs) return;
+        if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else (de.requestFullscreen || de.webkitRequestFullscreen).call(de);
       }
-      function fallbackCopy(text) {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = false;
-        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-        document.body.removeChild(ta);
-        say(ok ? "Roteiro copiado!" : "Não foi possível copiar.");
-      }
-      document.getElementById("copy").addEventListener("click", function () {
-        var text = plainText();
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () { say("Roteiro copiado!"); }, function () { fallbackCopy(text); });
-        } else {
-          fallbackCopy(text);
-        }
-      });
-      document.getElementById("print").addEventListener("click", function () { window.print(); });
+      $("fs").addEventListener("click", toggleFs);
+
+      // Mantém a tela acesa durante a leitura (quando o navegador permite).
+      try { if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(function () {}); } catch (e) { /* ignora */ }
+
+      render((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
     })();
   </script>
 </body>
