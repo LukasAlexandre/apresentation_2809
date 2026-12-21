@@ -49,7 +49,7 @@
 
 **Lukas**
 
-"Para entregar isso, dividimos o trabalho em quatro frentes que se complementam. Eu cuido da arquitetura e das regras de negócio. O Gabriel, da blockchain e da automação. A Alison, da segurança e da integração entre as partes. E o Kaique, da interface e da experiência web. Tudo com a mentoria e a revisão do Heitor. Cada um agora mostra o que entregou."
+"Para entregar isso, dividimos o trabalho em quatro frentes que se complementam. Eu cuido da arquitetura e das regras de negócio. O Gabriel, da blockchain e da automação. O Alison, da segurança e da integração entre as partes. E o Kaique, da interface e da experiência web. Tudo com a mentoria e a revisão do Heitor. Cada um agora mostra o que entregou."
 
 *Passar a palavra: “Lukas, pode seguir.”*
 
