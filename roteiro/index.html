@@ -160,12 +160,12 @@
           { who: "kaique", s: 45,
             action: "Apontar cada captura. São telas reais do sistema rodando, com dados fictícios.",
             say: "Eu cuido da parte que as pessoas enxergam. Esta é a página pública, que explica o projeto sem jargão e deixa claro que é uma prova de conceito. Este é o login, com sessão segura. E esta é a área interna, já com o menu de Solicitações, Habilitações e Auditorias. Sendo honesto: o menu e a estrutura estão prontos, mas as telas de dentro ainda estão em construção. Também montei uma verificação automática que impede o projeto de piorar a cobertura de testes dos contratos.",
-            next: "Passar a palavra: “Lukas, mostra o produto rodando.”" } ] },
+            next: "Kaique continua no slide 10." } ] },
         { n: "10", title: "O produto na prática", screen: "Capturas reais + o que tem tela, o que funciona sem tela e o que está em construção", turns: [
-          { who: "lukas", s: 40,
+          { who: "kaique", s: 40,
             action: "Se o ambiente local estiver no ar, abrir a página pública e fazer o login ao vivo. Se não, usar as capturas do slide.",
             say: "Agora o produto de verdade. Aqui estão a página pública e a área interna, depois do login. Vale separar em três grupos: o que já tem tela, que é a página pública, o login e o menu; o que funciona mas ainda não tem tela, como o cadastro de ICT, o registro na blockchain e o ciclo completo, que rodam pelo sistema e por scripts; e o que ainda está em construção, que são as telas de solicitação, decisão e consulta. Tudo isso em ambiente local, com dados fictícios.",
-            next: "Lukas continua no slide 11." } ] },
+            next: "Passar a palavra: “Lukas, como validamos tudo isso?”" } ] },
         { n: "11", title: "Resultados e validações", screen: "473 testes, 7/7 etapas no contrato, coberturas e segurança", turns: [
           { who: "lukas", s: 40,
             say: "Como sabemos que o que entregamos funciona? Rodamos hoje todos os testes automatizados: são 473, e todos passaram. As sete etapas do ciclo estão validadas no contrato, que tem cobertura total das linhas de código. O gráfico do meio mostra o caminho que falta: o contrato está completo, o sistema cobre uma etapa inteira e duas parcialmente, e as telas têm só a estrutura. Na segurança: senhas protegidas, acesso por perfil no sistema e no contrato, e nenhum documento vai para a rede, só o hash.",

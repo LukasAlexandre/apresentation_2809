@@ -1,7 +1,7 @@
 # Roteiro de apresentação — Credenciamento de ICTs · MVP5
 
 **Data:** 21/12/2026 · **Duração estimada:** ~7:30 (ritmo calmo)
-**Ordem:** Lukas abre (slides 01 a 05) → cada integrante apresenta o seu slide (06 Lukas, 07 Gabriel, 08 Alison, 09 Kaique) → Lukas retoma para o produto, os resultados e o encerramento (10 a 12).
+**Ordem:** Lukas abre (slides 01 a 05) → cada integrante apresenta o seu slide (06 Lukas, 07 Gabriel, 08 Alison, 09 Kaique) → Kaique segue com o produto na prática (10) → Lukas retoma para os resultados e o encerramento (11 e 12).
 **Como usar:** fale com suas palavras; o texto é o caminho, não precisa decorar. As falas complementam o que está na tela, não repetem. Termos técnicos sempre com uma explicação curta.
 **Combinados:** é um MVP em construção, em ambiente de testes e com dados fictícios. Diga "desenvolvemos", "funciona em ambiente de testes" ou "está em construção". Nunca "está pronto".
 **Base dos números:** revalidação de 21/12/2026 (473 testes aprovados). A auditoria de 14/12 foi só referência histórica.
@@ -91,17 +91,17 @@
 
 "Eu cuido da parte que as pessoas enxergam. Esta é a página pública, que explica o projeto sem jargão e deixa claro que é uma prova de conceito. Este é o login, com sessão segura. E esta é a área interna, já com o menu de Solicitações, Habilitações e Auditorias. Sendo honesto: o menu e a estrutura estão prontos, mas as telas de dentro ainda estão em construção. Também montei uma verificação automática que impede o projeto de piorar a cobertura de testes dos contratos."
 
-*Passar a palavra: “Lukas, mostra o produto rodando.”*
+*Kaique continua no slide 10.*
 
 ## 10 · O produto na prática — 40 s
 **Na tela:** Capturas reais + o que tem tela, o que funciona sem tela e o que está em construção
 
-**Lukas**  
+**Kaique**  
 *Ação: Se o ambiente local estiver no ar, abrir a página pública e fazer o login ao vivo. Se não, usar as capturas do slide.*
 
 "Agora o produto de verdade. Aqui estão a página pública e a área interna, depois do login. Vale separar em três grupos: o que já tem tela, que é a página pública, o login e o menu; o que funciona mas ainda não tem tela, como o cadastro de ICT, o registro na blockchain e o ciclo completo, que rodam pelo sistema e por scripts; e o que ainda está em construção, que são as telas de solicitação, decisão e consulta. Tudo isso em ambiente local, com dados fictícios."
 
-*Lukas continua no slide 11.*
+*Passar a palavra: “Lukas, como validamos tudo isso?”*
 
 ## 11 · Resultados e validações — 40 s
 **Na tela:** 473 testes, 7/7 etapas no contrato, coberturas e segurança
@@ -126,10 +126,10 @@
 ## Tempo por apresentador
 | Quem | Slides | Tempo |
 |---|---|---|
-| Lukas | 01, 02, 03, 04, 05, 06, 10, 11, 12 | 5:15 |
+| Lukas | 01, 02, 03, 04, 05, 06, 11, 12 | 4:35 |
 | Gabriel | 07 | 0:45 |
 | Alison | 08 | 0:45 |
-| Kaique | 09 | 0:45 |
+| Kaique | 09, 10 | 1:25 |
 
 ## Perguntas prováveis e respostas curtas
 **1. O que já funciona de verdade?**
